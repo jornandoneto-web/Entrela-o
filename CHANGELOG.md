@@ -2,6 +2,11 @@
 
 As versões seguem a numeração em que o protótipo foi publicado.
 
+## v27 — Logo do portal
+- A logo do Entrelaço (livro aberto com a fita violeta) entra na barra lateral, no topo da versão para celular, na tela de entrada e no ícone da aba do navegador.
+- Novos `assets/logo-entrelaco.png`, `assets/favicon.png` e a imagem original `assets/logo-entrelaco-original.png`.
+- Repositório de prompts: P26 (endereço antigo no Vercel, excluído) e P27 (logo); o conversor do PDF passa a ficar em `prompts/gerar_pdf.py`.
+
 ## v26 — Sem os fios entrelaçados
 - A linha do dia do painel inicial (aluno e professor) troca os dois fios entrelaçados por uma linha simples entre os horários. Os fios sob os títulos já tinham saído na v20.
 - Repositório de prompts: PDF completo, horários em Brasília, verificações conferidas no histórico e quadro de papéis da equipe e da IA.

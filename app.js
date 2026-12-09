@@ -750,13 +750,13 @@ function renderShell() {
   $('#root').innerHTML = `<div class="app" id="app">
     <aside class="side" id="side" aria-label="Menu principal">
       <button class="icon-btn side-close" data-act="close-nav" aria-label="Fechar menu">${icon('x')}</button>
-      <a class="logo" href="#inicio" data-act="go" data-route="inicio">Entrelaço<small>Portal ${esc(ROLE_LABEL[SESSION.role].toLowerCase())}</small></a>
+      <a class="logo" href="#inicio" data-act="go" data-route="inicio"><img class="logo-img" src="assets/logo-entrelaco.png" alt="" width="40" height="40"><span>Entrelaço<small>Portal ${esc(ROLE_LABEL[SESSION.role].toLowerCase())}</small></span></a>
       <nav class="nav" id="nav" aria-label="Seções">${nav.map(([r, l, ic]) => r === '§' ? `<p class="nav-group">${l}</p>` : `<a href="#${r}" data-act="go" data-route="${r}">${icon(ic)}<span>${l}</span></a>`).join('')}</nav>
       <div class="me"><span class="avatar" aria-hidden="true">${initials(u.nome)}</span><div class="who"><strong>${esc(u.nome)}</strong><span>${esc(sub)}</span></div><button class="icon-btn" data-act="logout" aria-label="Sair e trocar de perfil">${icon('logout')}</button></div>
     </aside>
     <div class="scrim" data-act="close-nav"></div>
     <div class="main">
-      <div class="topbar"><button class="icon-btn menu-btn" data-act="open-nav" aria-label="Abrir menu" aria-controls="side" aria-expanded="false">${icon('menu')}</button><span class="top-logo" aria-hidden="true">Entrelaço</span><button class="profile-btn" data-act="perfil-menu" aria-haspopup="dialog" aria-label="Seu perfil: ${esc(u.nome)}. Trocar de perfil"><span class="avatar" aria-hidden="true">${initials(u.nome)}</span></button><div class="crumb-box"><p class="crumb">${esc(escSessao() ? byId('escolas', escSessao())?.nome : DADOS.config.escolaNome)}</p>${anoTopoHTML()}</div><div class="row" style="gap:.125rem">${notifBtn()}${a11yBar()}</div></div>
+      <div class="topbar"><button class="icon-btn menu-btn" data-act="open-nav" aria-label="Abrir menu" aria-controls="side" aria-expanded="false">${icon('menu')}</button><span class="top-logo" aria-hidden="true"><img class="logo-img" src="assets/logo-entrelaco.png" alt="" width="28" height="28">Entrelaço</span><button class="profile-btn" data-act="perfil-menu" aria-haspopup="dialog" aria-label="Seu perfil: ${esc(u.nome)}. Trocar de perfil"><span class="avatar" aria-hidden="true">${initials(u.nome)}</span></button><div class="crumb-box"><p class="crumb">${esc(escSessao() ? byId('escolas', escSessao())?.nome : DADOS.config.escolaNome)}</p>${anoTopoHTML()}</div><div class="row" style="gap:.125rem">${notifBtn()}${a11yBar()}</div></div>
       <main id="content" tabindex="-1"></main>
     </div>
     <nav class="tabbar" aria-label="Atalhos" style="grid-template-columns:repeat(${tabsFor().length + 1},minmax(0,1fr))">${tabsFor().map(([r, l, ic]) => `<a href="#${r}" data-act="go" data-route="${r}">${icon(ic)}<span>${l}</span></a>`).join('')}<button class="tab-more" data-act="open-nav" aria-controls="side" aria-expanded="false">${icon('menu')}<span>Mais</span></button></nav>
@@ -821,7 +821,7 @@ function renderLogin() {
   const role = UI.loginRole || 'gestao';
   const people = EQUIPE_ROLES.includes(role) ? equipeDe(role).map(([id, g]) => [id, `${g.nome} — ${g.cargo}`]) : role === 'professor' ? DADOS.professores.map(p => [p.id, `${p.nome} — ${habilitadas(p).map(discNome).join(', ')}`]) : role === 'aluno' ? DADOS.alunos.map(a => [a.id, `${a.nome} — ${turmaNome(a.turmaId)}`]) : role === 'responsavel' ? (DADOS.responsaveis || []).map(r => [r.id, `${r.nome} — ${(r.filhos || []).length ? 'responsável por ' + r.filhos.map(alunoNome).join(', ') : 'sem filhos na rede ainda'}`]) : [];
   $('#root').innerHTML = `<div class="login">
-    <section class="login-hero" aria-labelledby="hero-h"><span class="brand" aria-hidden="true">Entrelaço</span><h1 id="hero-h">Portal escolar</h1><p>Gestão, professores e alunos no mesmo lugar: matrículas, turmas, notas, frequência, atividades e comunicados.</p>
+    <section class="login-hero" aria-labelledby="hero-h"><span class="brand" aria-hidden="true"><img class="logo-img" src="assets/logo-entrelaco.png" alt="" width="56" height="56">Entrelaço</span><h1 id="hero-h">Portal escolar</h1><p>Gestão, professores e alunos no mesmo lugar: matrículas, turmas, notas, frequência, atividades e comunicados.</p>
       <div class="principles"><div><b>Acolhedor</b><span>Tons calmos e cantos arredondados.</span></div><div><b>Claro</b><span>Um destaque por tela e contraste mínimo AA.</span></div><div><b>Acessível</b><span>Leitura em voz alta, alto contraste e atalhos.</span></div></div></section>
     <main class="login-main" id="content" tabindex="-1">
       <div class="login-top">${a11yBar()}</div>

@@ -1,3 +1,4 @@
+<link rel="icon" type="image/png" href="assets/favicon.png">
 <title>Portal Entrelaço</title>
 <meta name="description" content="Protótipo do portal escolar Entrelaço: gestão, professor e aluno, com recursos de acessibilidade.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -134,7 +135,9 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 /* ===== Layout do app ===== */
 .app{display:grid;grid-template-columns:17rem minmax(0,1fr);min-height:100vh}
 .side{position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;background:var(--bg-nav);border-right:1px solid var(--bd);display:flex;flex-direction:column;gap:1.25rem;padding:1.5rem 1rem 1rem}
-.logo{font-family:var(--font-logo);font-size:1.5rem;line-height:1;color:var(--tx-brand);padding-inline:.75rem;text-decoration:none}
+.logo{font-family:var(--font-logo);font-size:1.5rem;line-height:1;color:var(--tx-brand);padding-inline:.75rem;text-decoration:none;display:flex;align-items:center;gap:.625rem}
+.logo-img{display:block;flex:none;border-radius:22%;object-fit:cover}
+.logo .logo-img{width:2.5rem;height:2.5rem}
 .logo small{display:block;font-family:var(--font-body);font-size:.75rem;color:var(--tx-2);margin-top:.375rem;letter-spacing:.02em}
 .nav{display:flex;flex-direction:column;gap:.125rem;flex:1}
 .nav a{display:flex;align-items:center;gap:.75rem;min-height:2.75rem;padding:.5rem .75rem;border-radius:var(--r-md);color:var(--tx);text-decoration:none;font-size:.9375rem;font-weight:500}
@@ -326,7 +329,8 @@ kbd{font-family:ui-monospace,Menlo,monospace;font-size:.8125rem;padding:.125rem 
 .login{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
 .login-hero{background:var(--v600);color:#fff;padding:clamp(2rem,5vw,4rem);display:flex;flex-direction:column;gap:1.5rem;justify-content:center;border-radius:0 var(--r-2xl) var(--r-2xl) 0}
 [data-contrast="high"] .login-hero{background:#000;border-right:2px solid #fff}
-.login-hero .brand{font-family:var(--font-logo);font-size:2rem}
+.login-hero .brand{font-family:var(--font-logo);font-size:2rem;display:flex;align-items:center;gap:.875rem}
+.login-hero .brand .logo-img{width:3.5rem;height:3.5rem;box-shadow:0 2px 12px rgba(0,0,0,.18)}
 .login-hero h1{color:#fff;font-size:clamp(2.25rem,1.5rem + 3vw,4rem);line-height:1.05;letter-spacing:-.03em}
 .login-hero p{max-width:34rem;color:#EDE9FE;font-size:1.0625rem}
 .principles{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr))}
@@ -528,7 +532,8 @@ fieldset>legend h3{font-size:1.125rem;margin-bottom:.25rem}
   .tabbar [aria-current="page"] .ic,.tabbar .on .ic{stroke-width:2.25}
   .tabbar a:hover,.tabbar button:hover{color:var(--tx-brand)}
   .menu-btn{display:none!important}
-  .top-logo{display:inline;font-family:var(--font-logo);color:var(--tx-brand);font-size:1.375rem;line-height:1;margin-right:auto;padding-left:.25rem}
+  .top-logo{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--font-logo);color:var(--tx-brand);font-size:1.375rem;line-height:1;margin-right:auto;padding-left:.25rem}
+  .top-logo .logo-img{width:1.75rem;height:1.75rem}
   .side-close{display:inline-grid;position:absolute;top:.75rem;right:.75rem}
   .side{padding-top:1.25rem}
   #content{padding-bottom:calc(6rem + env(safe-area-inset-bottom,0px))}
@@ -560,6 +565,7 @@ fieldset>legend h3{font-size:1.125rem;margin-bottom:.25rem}
   dialog.sheet{width:100vw;border-radius:0}
   .login-hero{padding:1.5rem 1rem 1.75rem;gap:.625rem;border-radius:0 0 var(--r-xl) var(--r-xl)}
   .login-hero .brand{font-size:1.5rem}
+  .login-hero .brand .logo-img{width:2.75rem;height:2.75rem}
   .login-hero h1{font-size:2.125rem}
   .login-hero p{font-size:.9375rem}
   .login-main{padding:1.25rem 1rem 2rem;gap:1.125rem}

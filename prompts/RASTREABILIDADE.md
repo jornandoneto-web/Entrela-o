@@ -1,6 +1,6 @@
 # Matriz de rastreabilidade
 
-Cada instrução da equipe à IA assistente no desenvolvimento do Entrelaço, ligada à versão, ao commit e aos arquivos que ela mudou. A equipe definiu os requisitos, decidiu as regras e revisou as entregas; a IA implementou (papéis em README.md). São 25 prompts: 21 atendidos, 1 substituído, 2 parciais e 1 em andamento.
+Cada instrução da equipe à IA assistente no desenvolvimento do Entrelaço, ligada à versão, ao commit e aos arquivos que ela mudou. A equipe definiu os requisitos, decidiu as regras e revisou as entregas; a IA implementou (papéis em README.md). São 27 prompts: 23 atendidos, 1 substituído, 2 parciais e 1 em andamento.
 
 Datas e horários no horário de Brasília (UTC-3).
 
@@ -30,7 +30,9 @@ Datas e horários no horário de Brasília (UTC-3).
 | [P22](P22-mentoria-de-26-11-2026-parte-2-relatorio-slides-e.md) | 2026-11-26 | Mentoria de 26/11/2026, parte 2 (relatório, slides e roteiro) | entrega | — | — | Em andamento |
 | [P23](P23-repositorio-de-prompts-com-rastreabilidade.md) | 2026-11-26 | Repositório de prompts com rastreabilidade | v25 | [`dc824e5`](https://github.com/jornandoneto-web/Entrela-o/commit/dc824e5c477ff0a9e3b3b3b950f4df34409e9914) | 30 | Atendido |
 | [P24](P24-pdf-do-repositorio-conferencia-dos-dados-e-papeis.md) | 2026-11-26 | PDF do repositório, conferência dos dados e papéis da equipe e da IA | v25 (ajustes) | [`02b5d37`](https://github.com/jornandoneto-web/Entrela-o/commit/02b5d370fd6f5caeda71cf9ca7b164671f928503) | 26 | Atendido |
-| [P25](P25-remover-os-fios-entrelacados-de-todos-os-lugares.md) | 2026-11-26 | Remover os fios entrelaçados de todos os lugares | v26 | commit desta entrega | 8 | Atendido |
+| [P25](P25-remover-os-fios-entrelacados-de-todos-os-lugares.md) | 2026-11-26 | Remover os fios entrelaçados de todos os lugares | v26 | [`63f0f8a`](https://github.com/jornandoneto-web/Entrela-o/commit/63f0f8af7eb7329228a146a80345e302ee4df5bc) | 8 | Atendido |
+| [P26](P26-publicacao-e-endereco-antigo-no-vercel.md) | 2026-11-26 | Publicação e endereço antigo no Vercel | v26 | — | — | Atendido |
+| [P27](P27-logo-do-portal.md) | 2026-12-09 | Logo do portal | v27 | [release v27](https://github.com/jornandoneto-web/Entrela-o/releases/tag/v27) | 6 | Atendido |
 
 \* Versão deduzida pela ordem do CHANGELOG: antes do Git não há ligação registrada entre o prompt e a versão. A situação "Atendido" desses prompts segue a mesma ressalva.
 

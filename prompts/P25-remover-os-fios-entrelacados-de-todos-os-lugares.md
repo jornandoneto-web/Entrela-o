@@ -4,8 +4,8 @@
 | --- | --- |
 | Data | 2026-11-26 |
 | Versão | v26 |
-| Commit | commit desta entrega |
-| Release | — |
+| Commit | [`63f0f8a`](https://github.com/jornandoneto-web/Entrela-o/commit/63f0f8af7eb7329228a146a80345e302ee4df5bc) |
+| Release | [v26](https://github.com/jornandoneto-web/Entrela-o/releases/tag/v26) |
 | Situação | Atendido |
 | Como foi verificado | Teste automático de 135 telas para 16 usuários, sem erro; captura da linha do dia conferida. |
 
@@ -35,7 +35,7 @@ Enviado com um print do título da tela de entrada. Os fios sob os títulos já 
 
 ## Arquivos alterados
 
-Diferença entre 02b5d37 e esta entrega.
+Diferença entre 02b5d37 e v26.
 
 | Arquivo | Mudança |
 | --- | --- |
