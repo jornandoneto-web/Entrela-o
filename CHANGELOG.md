@@ -2,6 +2,11 @@
 
 As versões seguem a numeração em que o protótipo foi publicado.
 
+## v28 — Mapa das rotas
+- O mapa do transporte voltou a aparecer (motorista, aluno e gestão). Desde a v19, a função `L` das listas gerenciáveis tinha o mesmo nome da biblioteca do mapa (Leaflet) e o mapa ficava em branco; agora ele usa `window.L`.
+- A linha de cada rota segue as ruas até a Universidade Tiradentes, campus Farolândia, pelo roteamento do OpenStreetMap (OSRM). Sem resposta do serviço, fica a linha reta entre as paradas.
+- Nos mapas de uma rota só (motorista e aluno), o nome do destino fica sempre visível no ponto final.
+
 ## v27 — Logo do portal
 - A logo do Entrelaço (livro aberto com a fita violeta) entra na barra lateral, no topo da versão para celular, na tela de entrada e no ícone da aba do navegador.
 - Novos `assets/logo-entrelaco.png`, `assets/favicon.png` e a imagem original `assets/logo-entrelaco-original.png`.
