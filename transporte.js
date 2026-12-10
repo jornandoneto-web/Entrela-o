@@ -43,6 +43,17 @@ function mapaHTML(id, o) {
     <ul class="legend" style="margin-top:.5rem">${rotas.map(r => `<li><span class="sw" style="background:${corRota(r.id)}"></span>${esc(r.nome)}</li>`).join('')}${o.destaque ? '<li><span class="sw" style="background:#726CF0;border-radius:999px;box-shadow:0 0 0 3px #D5D2FD"></span>Seu ponto</li>' : ''}${o.casa ? '<li><span class="sw" style="background:#1F6B47;border-radius:999px"></span>Sua casa</li>' : ''}<li><span class="sw" style="background:#13113E"></span>Destino</li></ul>
     <p class="caption mapa-aviso" hidden>O mapa de fundo não carregou nesta visualização. As rotas e paradas aparecem mesmo assim.</p></div>`;
 }
+// Traçado da rota pelas ruas (OSRM, roteamento do OpenStreetMap). Sem resposta, fica a linha reta entre as paradas.
+const TRACADOS = {};
+function tracadoPelasRuas(ps) {
+  if (ps.length < 2) return Promise.resolve(null);
+  const coords = ps.map(p => `${p.lng},${p.lat}`).join(';');
+  if (!TRACADOS[coords]) TRACADOS[coords] = fetch(`https://router.project-osrm.org/route/v1/driving/${coords}?overview=full&geometries=geojson`)
+    .then(r => r.ok ? r.json() : null)
+    .then(j => j?.routes?.[0]?.geometry?.coordinates?.map(([lng, lat]) => [lat, lng]) || null)
+    .catch(() => null);
+  return TRACADOS[coords];
+}
 function initMapa(el) {
   if (el.dataset.ok) return; el.dataset.ok = '1';
   const o = JSON.parse(el.dataset.map); const rotas = o.rotas.map(x => byId('rotas', x)).filter(Boolean);
@@ -50,21 +61,24 @@ function initMapa(el) {
   if (o.casa) pts.push(o.casa);
   if (!pts.length) { el.innerHTML = '<p class="empty" style="margin:1rem">As paradas desta rota ainda não têm coordenadas.</p>'; return; }
   const aviso = el.parentElement.querySelector('.mapa-aviso');
-  if (window.L) {
-    const map = L.map(el, { scrollWheelZoom: false, attributionControl: true });
-    const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
+  // O Leaflet é lido por window.L: o app.js tem um const L (listas) que esconde o global
+  const LF = window.L;
+  if (LF && LF.map) {
+    const map = LF.map(el, { scrollWheelZoom: false, attributionControl: true });
+    const tiles = LF.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
     let falhas = 0; tiles.on('tileerror', () => { if (++falhas === 3 && aviso) aviso.hidden = false; });
     rotas.forEach(r => {
       const ps = (r.paradas || []).filter(p => p.lat != null); const cor = corRota(r.id);
-      L.polyline(ps.map(p => [p.lat, p.lng]), { color: cor, weight: 4, opacity: .85 }).addTo(map);
+      const linha = LF.polyline(ps.map(p => [p.lat, p.lng]), { color: cor, weight: 4, opacity: .85 }).addTo(map);
+      tracadoPelasRuas(ps).then(t => { if (t) linha.setLatLngs(t); });
       ps.forEach(p => {
         const dest = p.id === o.destaque && r.id === o.rotas[0];
-        L.circleMarker([p.lat, p.lng], { radius: dest ? 10 : p.escola ? 8 : 6, color: dest ? '#D5D2FD' : '#fff', weight: dest ? 4 : 2, fillColor: p.escola ? '#13113E' : dest ? '#726CF0' : cor, fillOpacity: 1 })
-          .bindTooltip(`${p.hora} ${p.nome}`, { direction: 'top', permanent: dest }).addTo(map);
+        LF.circleMarker([p.lat, p.lng], { radius: dest ? 10 : p.escola ? 8 : 6, color: dest ? '#D5D2FD' : '#fff', weight: dest ? 4 : 2, fillColor: p.escola ? '#13113E' : dest ? '#726CF0' : cor, fillOpacity: 1 })
+          .bindTooltip(p.escola ? `${p.hora} ${p.nome.replace(/^Chegada (à|a|ao)\s+/i, '')}` : `${p.hora} ${p.nome}`, { direction: 'top', permanent: dest || (p.escola && o.rotas.length === 1) }).addTo(map);
       });
     });
-    if (o.casa) L.circleMarker([o.casa.lat, o.casa.lng], { radius: 7, color: '#fff', weight: 2, fillColor: '#1F6B47', fillOpacity: 1 }).bindTooltip('Sua casa').addTo(map);
-    map.fitBounds(L.latLngBounds(pts.map(p => [p.lat, p.lng])).pad(0.2));
+    if (o.casa) LF.circleMarker([o.casa.lat, o.casa.lng], { radius: 7, color: '#fff', weight: 2, fillColor: '#1F6B47', fillOpacity: 1 }).bindTooltip('Sua casa').addTo(map);
+    map.fitBounds(LF.latLngBounds(pts.map(p => [p.lat, p.lng])).pad(0.2));
     setTimeout(() => map.invalidateSize(), 200);
     return;
   }
