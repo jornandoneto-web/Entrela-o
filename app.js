@@ -422,6 +422,7 @@ function applyA11y() {
   $$('.fs-val').forEach(e => { e.textContent = A.scale + '%'; });
   $$('[data-act="toggle-contrast"]').forEach(e => e.setAttribute('aria-pressed', String(A.contrast)));
   LS.set('entrelaco.a11y', A);
+  updateReadBtn();
 }
 function setA(k, v, msg) { A[k] = v; applyA11y(); if (msg) toast(msg, 'info'); }
 const PRESETS = {
@@ -451,11 +452,20 @@ const TTS = {
   },
   stop() { if (this.ok) speechSynthesis.cancel(); this.speaking = false; updateReadBtn(); }
 };
+// O botão "Ouvir página" liga e desliga a leitura do que está sob o mouse, com foco ou selecionado
+function ouvindo() { return A.readHover && A.readFocus; }
 function updateReadBtn() {
   $$('[data-act="read-page"]').forEach(b => {
-    b.setAttribute('aria-label', TTS.speaking ? 'Parar leitura' : 'Ouvir página');
-    b.innerHTML = icon(TTS.speaking ? 'stop' : 'volume') + `<span class="hide-sm">${TTS.speaking ? 'Parar' : 'Ouvir página'}</span>`;
+    b.setAttribute('aria-pressed', String(ouvindo()));
+    b.innerHTML = icon('volume') + '<span class="hide-sm">Ouvir página</span>';
   });
+}
+function toggleOuvir() {
+  if (!TTS.ok) { toast('Seu navegador não oferece leitura em voz alta.', 'err'); return; }
+  const on = !ouvindo(); A.readHover = on; A.readFocus = on; lastHover = null; lastSel = ''; applyA11y(); updateReadBtn();
+  $$('#a-readHover,#a-readFocus').forEach(c => { c.checked = on; });
+  if (on) toast('Leitura ligada. Passe o mouse ou selecione algo para ouvir.', 'info');
+  else { TTS.stop(); toast('Leitura desligada.', 'info'); }
 }
 function readPage() {
   if (!TTS.ok) { toast('Seu navegador não oferece leitura em voz alta.', 'err'); return; }
@@ -482,14 +492,29 @@ function accName(el) {
   }
   return `${name}${role ? ', ' + role : ''}`.slice(0, 300);
 }
-let hoverT, lastHover;
-document.addEventListener('focusin', e => { if (A.readFocus && !e.target.matches('#content,h1[tabindex]')) TTS.speak(accName(e.target)); if (A.readFocus && e.target.matches('h1[tabindex]')) TTS.speak('Página ' + e.target.innerText); });
+let hoverT, lastHover, lastSel = '', ultimaFala = { t: '', at: 0 };
+// Evita repetir a mesma frase quando o foco e a escolha disparam juntos
+function falar(t) { const agora = Date.now(); if (t === ultimaFala.t && agora - ultimaFala.at < 1500) return; ultimaFala = { t, at: agora }; TTS.speak(t); }
+document.addEventListener('focusin', e => { if (A.readFocus && !e.target.matches('#content,h1[tabindex]')) falar(accName(e.target)); if (A.readFocus && e.target.matches('h1[tabindex]')) TTS.speak('Página ' + e.target.innerText); });
 document.addEventListener('mouseover', e => {
   if (!A.readHover) return;
-  const el = e.target.closest('button,a,label,h1,h2,h3,p,td,th,li,dt,dd,.stat');
+  const el = e.target.closest('button,a,input,select,textarea,summary,label,h1,h2,h3,h4,p,td,th,li,dt,dd,.stat,[role="img"]');
   if (!el || el === lastHover) return;
-  clearTimeout(hoverT); hoverT = setTimeout(() => { lastHover = el; TTS.speak(el.matches('button,a') ? accName(el) : el.innerText); }, 350);
+  const fala = el.matches('button,a,input,select,textarea') ? accName(el) : el.matches('[role="img"]') ? el.getAttribute('aria-label') : el.innerText;
+  clearTimeout(hoverT); hoverT = setTimeout(() => { lastHover = el; falar(fala); }, 350);
 });
+document.addEventListener('mouseout', e => { if (A.readHover && !e.relatedTarget) { clearTimeout(hoverT); lastHover = null; } });
+// Texto selecionado com o mouse ou o teclado é lido em voz alta
+function lerSelecao() {
+  if (!ouvindo()) return;
+  const t = String(window.getSelection() || '').trim();
+  if (t.length > 1 && t !== lastSel) { lastSel = t; clearTimeout(hoverT); TTS.speak(t); }
+  if (!t) lastSel = '';
+}
+document.addEventListener('mouseup', () => setTimeout(lerSelecao, 10));
+document.addEventListener('keyup', e => { if (e.shiftKey) lerSelecao(); });
+// Opção escolhida numa lista, caixa ou botão de opção
+document.addEventListener('change', e => { if (A.readFocus && e.target.matches('select,input[type=checkbox],input[type=radio]')) falar(accName(e.target)); });
 document.addEventListener('mousemove', e => { if (A.guide) $('#guide').style.top = e.clientY + 'px'; });
 
 // Comandos de voz
@@ -527,7 +552,7 @@ function a11yBar() {
     <span class="sep" aria-hidden="true"></span>
     <button class="icon-btn" data-act="toggle-contrast" aria-pressed="${A.contrast}" aria-label="Alto contraste">${icon('contrast')}</button>
     <button class="icon-btn" data-act="voice" aria-label="Comando de voz">${icon('mic')}</button>
-    <button class="btn ghost" data-act="read-page" aria-label="Ouvir página">${icon('volume')}<span class="hide-sm">Ouvir página</span></button>
+    <button class="btn ghost" data-act="read-page" aria-pressed="${A.readHover && A.readFocus}" aria-label="Ouvir página" title="Liga a leitura em voz alta do que está sob o mouse ou selecionado">${icon('volume')}<span class="hide-sm">Ouvir página</span></button>
     <button class="btn secondary" data-act="a11y" aria-haspopup="dialog" aria-label="Acessibilidade">${icon('access')}<span class="hide-sm">Acessibilidade</span></button>
   </div>`;
 }
@@ -850,7 +875,7 @@ const ACT = {
   'font-inc': () => setA('scale', Math.min(200, A.scale + 10), `Texto em ${Math.min(200, A.scale + 10)}%`),
   'font-dec': () => setA('scale', Math.max(80, A.scale - 10), `Texto em ${Math.max(80, A.scale - 10)}%`),
   'toggle-contrast': () => setA('contrast', !A.contrast, A.contrast ? 'Alto contraste desativado' : 'Alto contraste ativado'),
-  'read-page': readPage,
+  'read-page': toggleOuvir,
   voice: voiceCommand,
   a11y: openA11y,
   preset: el => { const [l, p] = PRESETS[el.dataset.id]; A = Object.assign({}, A_DEFAULT, p); applyA11y(); if ($('#dlg').open) { closeDialog(); setTimeout(openA11y, 30); } toast(`Perfil "${l}" aplicado.`, 'info'); },

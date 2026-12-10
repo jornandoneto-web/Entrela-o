@@ -2,6 +2,11 @@
 
 As versões seguem a numeração em que o protótipo foi publicado.
 
+## v29 — Ouvir página ao passar o mouse ou selecionar
+- O botão "Ouvir página" passa a ligar e desligar a leitura em voz alta do que está sob o mouse, do texto selecionado, da opção escolhida (listas, caixas e botões de opção) e do que recebe foco pelo teclado. Ligado, o botão fica destacado.
+- O botão e os interruptores "Ler ao passar o mouse" e "Ler ao navegar pelo teclado" do painel de Acessibilidade ficam sempre iguais, e a escolha continua valendo ao recarregar.
+- A mesma frase não é repetida quando o mouse, o foco e a escolha acontecem juntos. A leitura da página inteira continua no comando de voz "ler página".
+
 ## v28 — Mapa das rotas
 - O mapa do transporte voltou a aparecer (motorista, aluno e gestão). Desde a v19, a função `L` das listas gerenciáveis tinha o mesmo nome da biblioteca do mapa (Leaflet) e o mapa ficava em branco; agora ele usa `window.L`.
 - A linha de cada rota segue as ruas até a Universidade Tiradentes, campus Farolândia, pelo roteamento do OpenStreetMap (OSRM). Sem resposta do serviço, fica a linha reta entre as paradas.
